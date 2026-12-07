@@ -15,8 +15,21 @@ export const lockedUser: Credentials = {
   password: env.password,
 };
 
-export const checkoutInfo = {
+export interface CheckoutInfo {
+  firstName: string;
+  lastName: string;
+  postalCode: string; 
+}
+
+export const valid: CheckoutInfo = {
   firstName: 'Ada',
   lastName: 'Lovelace',
   postalCode: '1010',
-} as const;
+} 
+
+export const missingPostalCode: CheckoutInfo = {
+  firstName: 'Ada',
+  lastName: 'Lovelace',
+  postalCode: '',
+}
+

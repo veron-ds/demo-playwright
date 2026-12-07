@@ -28,6 +28,6 @@ test('incorrect credentials show error', async ({ page }) => {
   await page.getByTestId('login-button').click();
 
   await expect(page.getByTestId('error')).toHaveText('Epic sadface: Username and password do not match any user in this service');
-  await expect(loginPage.loginButton).toBeVisible();
+  await expect(page.getByTestId('login-button')).toBeVisible();
 
 })
