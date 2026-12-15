@@ -33,3 +33,22 @@ export const missingPostalCode: CheckoutInfo = {
   postalCode: '',
 }
 
+export interface EmpDetails {
+  firstName: string;
+  lastName: string;
+}
+
+// this generate unique value inside createUniqueEmployee
+const FIRST_NAMES = ['Ben', 'Alex', 'Sam', 'Jordan', 'Taylor', 'Morgan'];
+const LAST_NAMES = ['Love', 'Smith', 'Chen', 'Patel', 'Rivera', 'Kim'];
+
+export function createUniqueEmployee(): EmpDetails {
+  const randomSuffix = Math.random().toString(36).substring(2, 6);
+  const firstName = `${FIRST_NAMES[Math.floor(Math.random() * FIRST_NAMES.length)]}_${randomSuffix}`;
+  const lastName = `${LAST_NAMES[Math.floor(Math.random() * LAST_NAMES.length)]}_${randomSuffix}`;
+
+  return {
+    firstName,
+    lastName,
+  };
+}
