@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { standardUser} from '@src/data/users';
-import { LoginPage } from '@src/pages/LoginPage';   
-import { InventoryPage } from "@src/pages/InventoryPage";
+import { LoginPage } from '@src/pages/saucedemo/LoginPage';   
+import { InventoryPage } from "@src/pages/saucedemo/InventoryPage";
 
 test.describe('Sorting', () => {
     let inventoryPage: InventoryPage;

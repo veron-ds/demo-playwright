@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { standardUser, valid } from '@src/data/users';
-import { LoginPage } from '@src/pages/LoginPage';
-import { InventoryPage } from '@src/pages/InventoryPage';
-import { CheckoutPage } from '@src/pages/CheckoutPage';
+import { LoginPage } from '@src/pages/saucedemo/LoginPage';
+import { InventoryPage } from '@src/pages/saucedemo/InventoryPage';
+import { CheckoutPage } from '@src/pages/saucedemo/CheckoutPage';
 
 test.describe('Checkout', () => {
     test.beforeEach(async ({ page }) => {
