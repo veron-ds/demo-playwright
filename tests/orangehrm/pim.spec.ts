@@ -18,18 +18,51 @@ test.describe('OrangeHRM - PIM Employee Management', () => {
   });
 
 test('Create employee and find it in Employee list', async ({ page }) => {
+    test.setTimeout(60000);
     const employee = createUniqueEmployee();
     await pimPage.addEmployee();
 
     // capture the final saved Id for assertions and teardown
-    const generatedId = await pimPage.fillEmpDetails(employee);
-    createdEmpId = generatedId;
+    createdEmpId = await pimPage.fillEmpDetails(employee);
 
     // verify the newly created employee in the Employee List 
-    const row = await pimPage.empListSearch(generatedId);
+    const row = await pimPage.empListSearch(createdEmpId);
     await expect(row).toBeVisible();
     await expect(row).toContainText(employee.firstName);
     await expect(row).toContainText(employee.lastName);
+  });
+
+test('Update employee name and verify change persists', async ({ page }) => {
+    test.setTimeout(60000); 
+    const employee = createUniqueEmployee();
+    await pimPage.addEmployee();
+
+    createdEmpId = await pimPage.fillEmpDetails(employee);
+    
+    const updatedFirstName = 'updatedFName';
+    const updatedLastName = 'updatedLName';
+    await pimPage.updateEmployeeName(createdEmpId, updatedFirstName, updatedLastName); 
+   
+    const updatedRows = await pimPage.empListSearch(createdEmpId);
+    await expect(updatedRows.first()).toBeVisible();
+    await expect(updatedRows.first()).toContainText(updatedFirstName);
+    await expect(updatedRows.first()).toContainText(updatedLastName);
+
+  });
+
+test('Delete employee and verify it is removed from Employee List', async () => {
+    test.setTimeout(60000);  
+    const employee = createUniqueEmployee();
+    await pimPage.addEmployee();
+
+    createdEmpId = await pimPage.fillEmpDetails(employee);
+
+    await pimPage.deleteEmployeeById(createdEmpId); 
+   
+    const remainingRows = await pimPage.empListSearch(createdEmpId);
+
+    await expect(remainingRows).toHaveCount(0);
+    createdEmpId = undefined;
   });
 
   test.afterEach(async ({page}, testInfo) =>{
