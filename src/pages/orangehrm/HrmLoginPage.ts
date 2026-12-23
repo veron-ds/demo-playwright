@@ -15,7 +15,13 @@ import {env} from '@src/config/env';
    }
 
    async goto() {
-        await this.page.goto(env.hrmBaseUrl, { waitUntil: 'domcontentloaded' });
+        const response = await this.page.goto(env.hrmBaseUrl, {
+            waitUntil: 'domcontentloaded',
+            timeout: 45_000    });
+            
+    if (!response || response.status() >= 500) {
+        throw new Error(`OrangeHRM navigation failed with status ${response?.status() ?? 'no response'}`);
+    }
    }       
 
     async login(username: string, password: string) {
